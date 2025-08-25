@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+pip-wheel-metadata/
+.installed.cfg
+*.egg
+.env
+
+# Backend venv
+backend/venv/
+backend/.env
+backend/.pytest_cache
+backend/celerybeat-schedule
+*.log
+.DS_Store
