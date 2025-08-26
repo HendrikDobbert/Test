@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from . import models, schemas
-from datetime import datetime
+from datetime import datetime, UTC
 
 def get_article(db: Session, article_id: int):
     return db.query(models.Article).filter(models.Article.id == article_id).first()
@@ -56,9 +56,22 @@ def create_republishing_event(db: Session, event: schemas.RepublishingEventCreat
     db_event = models.RepublishingEvent(
         article_id=event.article_id,
         editor_id=event.editor_id,
-        event_timestamp=event.event_timestamp or datetime.utcnow(),
+        event_timestamp=event.event_timestamp or datetime.now(UTC),
     )
     db.add(db_event)
     db.commit()
     db.refresh(db_event)
+    return db_event
+
+def get_republishing_event(db: Session, event_id: int):
+    return db.query(models.RepublishingEvent).filter(models.RepublishingEvent.id == event_id).first()
+
+def update_republishing_event(db: Session, event_id: int, event: schemas.RepublishingEventUpdate):
+    db_event = db.query(models.RepublishingEvent).filter(models.RepublishingEvent.id == event_id).first()
+    if db_event:
+        update_data = event.model_dump(exclude_unset=True)
+        for key, value in update_data.items():
+            setattr(db_event, key, value)
+        db.commit()
+        db.refresh(db_event)
     return db_event

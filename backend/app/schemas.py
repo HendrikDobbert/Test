@@ -54,6 +54,12 @@ class RepublishingEventCreate(RepublishingEventBase):
     article_id: int
     editor_id: int
 
+class RepublishingEventUpdate(BaseModel):
+    gsc_snapshot_before: Optional[Any] = None
+    gsc_snapshot_after: Optional[Any] = None
+    performance_delta: Optional[Any] = None
+    overall_outcome_label: Optional[str] = None
+
 
 # --- Full Schemas for API Responses (with relationships) ---
 

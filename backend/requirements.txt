@@ -11,3 +11,4 @@ lxml
 google-genai
 pytest
 httpx
+authlib

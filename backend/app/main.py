@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from .database import engine
 from . import models
-from .routers import articles, editors, events, analysis
+from .routers import articles, editors, events, analysis, auth
 
 models.Base.metadata.create_all(bind=engine)
 
@@ -15,6 +15,7 @@ app.include_router(articles.router)
 app.include_router(editors.router)
 app.include_router(events.router)
 app.include_router(analysis.router)
+app.include_router(auth.router)
 
 @app.get("/")
 def read_root():
